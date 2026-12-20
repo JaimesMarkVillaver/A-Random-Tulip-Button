@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just For You</title>
+  <style>
+    /* Page Styling */
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #4a3b3c;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    /* Full-screen fading background surprise */
+    #bg-surprise {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    #bg-surprise.show {
+      opacity: 0.45;
+    }
+
+    /* Main Card */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      color: #e06377;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #6b5b5e;
+    }
+
+    /* The Tulip Button */
+    .tulip-button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s ease, filter 0.2s ease;
+      filter: drop-shadow(0 8px 14px rgba(224, 99, 119, 0.35));
+      outline: none;
+    }
+
+    .tulip-button:hover {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 12px 18px rgba(224, 99, 119, 0.45));
+    }
+
+    .tulip-button:active {
+      transform: scale(0.94);
+    }
+
+    .tulip-svg {
+      width: 150px;
+      height: auto;
+      display: block;
+    }
+
+    .tulip-label {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      fill: #ffffff;
+      pointer-events: none;
+    }
+
+    /* Display Box for Jokes and Photos */
+    #display-area {
+      margin-top: 24px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      border-radius: 16px;
+      background-color: #fff5f6;
+      border: 2px dashed #f4c2c2;
+      transition: opacity 0.3s ease;
+    }
+
+    .joke-text {
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .stupid-photo {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #6b5b5e;
+    }
+
+    .click-counter {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #9e8a8d;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-surprise"></div>
+
+  <div class="container">
+    <h1>Oooohh A Random Tulip Button</h1>
+    <p class="subtitle">
+      Whenever you're having a long day, feeling stressed, or just need a reminder of how stupid and corny I can be... press the tulip.
+    </p>
+
+    <button class="tulip-button" onclick="showSomething()" aria-label="Press Me">
+      <svg class="tulip-svg" viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stem -->
+        <path d="M90 112 Q86 150 90 182" stroke="#5b9a6f" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <!-- Left Leaf -->
+        <path d="M88 175 C50 170 28 142 36 118 C58 128 78 145 88 168 Z" fill="#6fb384"/>
+        <!-- Right Leaf -->
+        <path d="M92 170 C128 162 150 136 144 114 C122 124 102 142 92 164 Z" fill="#5b9a6f"/>
+        <!-- Back Center Petal -->
+        <path d="M90 16 C112 40 120 75 90 115 C60 75 68 40 90 16 Z" fill="#d9536f"/>
+        <!-- Left Outer Petal -->
+        <path d="M40 34 C34 78 48 118 90 118 C82 82 68 48 40 34 Z" fill="#e06377"/>
+        <!-- Right Outer Petal -->
+        <path d="M140 34 C146 78 132 118 90 118 C98 82 112 48 140 34 Z" fill="#e06377"/>
+        <!-- Front Center Highlight Petal -->
+        <path d="M90 36 C118 52 124 98 90 118 C56 98 62 52 90 36 Z" fill="#ec7a8c"/>
+        <!-- Button Label -->
+        <text x="90" y="84" text-anchor="middle" class="tulip-label">Press Me</text>
+      </svg>
+    </button>
+
+    <div id="display-area">
+      <p class="joke-text" style="color: #9e8a8d;">Your daily dose of nonsense awaits...</p>
+    </div>
+
+    <p class="click-counter" id="click-counter">Emergency smiles dispensed: 0</p>
+  </div>
+
+  <script>
+    const surprises = [
+      { type: 'joke', content: "Why did the scarecrow win an award? Because he was outstanding in his field!" },
+      { type: 'joke', content: "What do you call a fake noodle? An impasta!" },
+      { type: 'joke', content: "Are you a Wi-Fi signal? Because I'm really feeling a connection." },
+      { type: 'joke', content: "Why don't scientists trust atoms? Because they make up everything!" },
+      { type: 'joke', content: "What do you call cheese that isn't yours? Nacho cheese!" },
+      { type: 'joke', content: "Why did the bicycle fall over? Because it was two tired!" },
+      { type: 'joke', content: "What do you call a bear with no teeth? A gummy bear!" },
+      { type: 'joke', content: "How does a penguin build its house? Igloos it together!" },
+      { type: 'joke', content: "Why did the math book look sad? Because it had too many problems." },
+      { type: 'joke', content: "What do you call a sleeping dinosaur? A dino-snore!" },
+      { type: 'joke', content: "Why can't your nose be 12 inches long? Because then it would be a foot!" },
+      { type: 'joke', content: "What do you call a factory that makes okay products? A satisfactory." },
+      { type: 'joke', content: "Why did the golfer bring two pairs of pants? In case he got a hole in one!" },
+      { type: 'joke', content: "What do you call a cow with no legs? Ground beef." },
+      { type: 'joke', content: "What do you call a cow with two legs? Lean beef." },
+      { type: 'joke', content: "What do you call a cow with all its legs? High steaks." },
+      { type: 'joke', content: "Why did the tomato turn red? Because it saw the salad dressing!" },
+      { type: 'joke', content: "What do you call a fish wearing a bowtie? Sofishticated." },
+      { type: 'joke', content: "How do you organize a space party? You planet!" },
+      { type: 'joke', content: "What do you call a belt made of watches? A waist of time." },
+      { type: 'joke', content: "Why did the cookie go to the hospital? Because it felt crummy." },
+      { type: 'joke', content: "What do you call an alligator in a vest? An investigator." },
+      { type: 'joke', content: "Why don't skeletons fight each other? They don't have the guts." },
+      { type: 'joke', content: "What did the ocean say to the beach? Nothing, it just waved." },
+      { type: 'joke', content: "Why did the stadium get so hot? Because all the fans left!" },
+      { type: 'joke', content: "What do you call a pig that does karate? A pork chop." },
+      { type: 'joke', content: "How do you catch a squirrel? Climb a tree and act like a nut!" },
+      { type: 'joke', content: "Why did the coffee file a police report? It got mugged!" },
+      { type: 'joke', content: "What do you call a snowman with a six-pack? An abdominal snowman." },
+      { type: 'joke', content: "Why are ghosts bad liars? Because you can see right through them!" },
+      { type: 'joke', content: "What kind of tree fits in your hand? A palm tree!" },
+      { type: 'joke', content: "Why did the computer go to the doctor? Because it had a virus!" },
+      { type: 'joke', content: "What do you call a dog magician? A labracadabrador." },
+      { type: 'joke', content: "How does a lemon talk? It yells 'Squeeze me!'" },
+      { type: 'joke', content: "Why did the banana go to the doctor? Because it wasn't peeling well." },
+      { type: 'joke', content: "What do you get when you cross a snowman and a vampire? Frostbite." },
+      { type: 'joke', content: "Why did the music teacher need a ladder? To reach the high notes!" },
+      { type: 'joke', content: "What do you call a group of musical whales? An orca-stra." },
+      { type: 'joke', content: "Why did the scarecrow become a successful motivational speaker? He was outstanding in his field." },
+      { type: 'joke', content: "What do you call a sleeping bull? A bulldozer!" },
+      { type: 'joke', content: "Why did the frog take the bus to work today? His car got toad away!" },
+      { type: 'joke', content: "What do you call a dinosaur that crashes its car? Tyrannosaurus Wrecks." },
+      { type: 'joke', content: "How do you make a tissue dance? Put a little boogie in it!" },
+      { type: 'joke', content: "Why did the golfer wear two pairs of socks? In case he got a hole in one." },
+      { type: 'joke', content: "What do you call a sheep with no legs? A cloud." },
+      { type: 'joke', content: "Why did the barber win the race? Because he knew all the shortcuts!" },
+      { type: 'joke', content: "What do you call a fake stone? A shamrock." },
+      { type: 'joke', content: "Why did the orange lose the race? Because it ran out of juice!" },
+      { type: 'joke', content: "What kind of room has no doors or windows? A mushroom!" },
+      { type: 'joke', content: "Why did the teddy bear say no to dessert? Because she was stuffed!" },
+      { type: 'joke', content: "What do you call a snail on a ship? A snailor." },
+      { type: 'joke', content: "Why did the clock get sent to the principal? It was tocking too much!" },
+      { type: 'joke', content: "What do you call a sad strawberry? A blueberry." },
+      { type: 'joke', content: "Why did the cow cross the road? To get to the udder side!" },
+      { type: 'joke', content: "What do you call a penguin in the desert? Lost." },
+      { type: 'joke', content: "Why don't eggs tell jokes? They'd crack each other up!" },
+      { type: 'joke', content: "What do you call a duck that gets all A's? A wise quacker." },
+      { type: 'joke', content: "Why did the shoe go to school? To get a little more sole!" },
+      { type: 'joke', content: "What do you call a cold dog? A chili dog." },
+      { type: 'joke', content: "Why did the golfer bring a ladder? To hit a hole in one up high." },
+      { type: 'joke', content: "What do you call a wizard who is also a baker? A sourcerer." },
+      { type: 'joke', content: "Why did the calendar get a promotion? Because its days were numbered in a good way!" },
+      { type: 'joke', content: "What do you call a monster who loves veggies? A commando—no, a broccolisaurs!" },
+      { type: 'joke', content: "Why did the bee have sticky hair? Because it used a honeycomb!" },
+      { type: 'joke', content: "What do you call a lion in a snowstorm? A lion-cicle." },
+      { type: 'joke', content: "Why did the golfer have a bad day? He couldn't drive!" },
+      { type: 'joke', content: "What do you call a cat who loves to bowl? An alley cat." },
+      { type: 'joke', content: "Why did the broom get late? It swept in!" },
+      { type: 'joke', content: "What do you call a train that sneezes? Achoo-choo!" },
+      { type: 'joke', content: "Why did the pirate go to school? To improve his arrr-ticulation!" },
+      { type: 'joke', content: "What do you call a deer with no eyes? No idear." },
+      { type: 'joke', content: "What do you call a deer with no eyes and no legs? Still no idear." },
+      { type: 'joke', content: "Why did the grape stop in the middle of the road? Because it ran out of juice!" },
+      { type: 'joke', content: "What do you call a ghost's favorite ride? A roller-ghoster." },
+      { type: 'joke', content: "Why did the lamp get a ticket? For not being very bright!" },
+      { type: 'joke', content: "What do you call a bear in the rain? A drizzly bear." },
+      { type: 'joke', content: "Why did the golfer take a pencil to the course? To draw a birdie!" },
+      { type: 'joke', content: "What do you call a knight who is afraid of the dark? Sir Rendipity." },
+      { type: 'joke', content: "Why did the phone wear glasses? Because it lost its contacts!" },
+      { type: 'joke', content: "What do you call a bird that's always in a bad mood? A mockingbird—no, a grump-finch!" },
+      { type: 'joke', content: "Why did the baker stop making donuts? Because he got tired of the hole thing!" },
+      { type: 'joke', content: "What do you call a sleeping pizza? A di-gior-no." },
+      { type: 'joke', content: "Why did the astronaut break up with his girlfriend? He needed space!" },
+      { type: 'joke', content: "What do you call a monkey who loves potato chips? A chipmunk." },
+      { type: 'joke', content: "Why did the tree go to the dentist? To get a root canal!" },
+      { type: 'joke', content: "What do you call a turtle who loves to race? Fast-shelled." },
+      { type: 'joke', content: "Why did the golfer bring a sandwich? In case he got hungry on the green!" },
+      { type: 'joke', content: "What do you call a dog that does yoga? A downward-facing pup." },
+      { type: 'joke', content: "Why did the spoon go to jail? Because it was caught stirring up trouble!" },
+      { type: 'joke', content: "What do you call a cloud that wears pants? Foggy bottoms." },
+      { type: 'joke', content: "Why did the math teacher love parks? Because of all the natural logs!" },
+      { type: 'joke', content: "What do you call a frog who parks illegally? Toad." },
+      { type: 'joke', content: "Why did the ghost go to the party? For the boos!" },
+      { type: 'joke', content: "What do you call a sandwich that can fly? A plane-wich." },
+      { type: 'joke', content: "Why did the sock get promoted? Because it had great sole!" },
+      { type: 'joke', content: "What do you call a sheep who knows karate? A lamb chop." },
+      { type: 'joke', content: "Why did the golfer bring a raincoat? For a hole-in-one downpour!" },
+      { type: 'joke', content: "What do you call a potato with glasses? A spec-tater." },
+      { type: 'joke', content: "Why did the book fall in love with the bookmark? Because they were meant to be together!" },
+      { type: 'joke', content: "What do you call me when you need a laugh? Your personal comedy club!" },
+
+      { type: 'photo', src: "photo (1).jpg", caption: "Just a reminder of this stopid guy." },
+      { type: 'photo', src: "photo (2).jpg", caption: "Look at this absolute baffoon." },
+      { type: 'photo', src: "photo (3).jpg", caption: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" },
+      { type: 'photo', src: "photo (4).jpg", caption: "No refunds, no exchanges." },
+      { type: 'photo', src: "photo (5).jpg", caption: "Peak femboy performance right here." },
+      { type: 'photo', src: "photo (6).jpg", caption: "Hope this makes your day 1% better (or at least funnier)." },
+      { type: 'photo', src: "photo (7).jpg", caption: "Remember who loves you." },
+      { type: 'photo', src: "photo (8).jpg", caption: "Frame this one in the Louvre." },
+      { type: 'photo', src: "photo (9).jpg", caption: "Sending you a virtual hug (and this face)." },
+      { type: 'photo', src: "photo (10).jpg", caption: "Still can't believe you said yes to this." },
+      { type: 'photo', src: "photo (11).jpg", caption: "Certified goofball reporting for duty." },
+      { type: 'photo', src: "photo (12).jpg", caption: "When you need a laugh, look no further." },
+      { type: 'photo', src: "photo (13).jpg", caption: "Don't worry, I'm cute in person sometimes too." },
+      { type: 'photo', src: "photo (14).jpg", caption: "Your daily reminder to smile." },
+      { type: 'photo', src: "photo (15).jpg", caption: "Not a single thought behind those eyes." },
+      { type: 'photo', src: "photo (16).jpg", caption: "Made with love (and zero dignity)." },
+      { type: 'photo', src: "photo (17).jpg", caption: "Here to rescue you from a boring day." },
+      { type: 'photo', src: "photo (18).jpg", caption: "You're stuck with me forever. Sorry not sorry." },
+      { type: 'photo', src: "photo (19).jpg", caption: "Tell me this didn't make you exhale sharply through your nose." },
+      { type: 'photo', src: "photo (20).jpg", caption: "Model material, obviously." },
+      { type: 'photo', src: "photo (21).jpg", caption: "I volunteer as tribute to make you laugh." },
+      { type: 'photo', src: "photo (22).jpg", caption: "If I can't be there to hug you, enjoy this." },
+      { type: 'photo', src: "photo (23).jpg", caption: "Warning: extreme handsome levels detected." },
+      { type: 'photo', src: "photo (24).jpg", caption: "Just your friendly neighborhood husband." },
+      { type: 'photo', src: "photo (25).jpg", caption: "Love you more than I hate this photo of me." }
+    ];
+
+    let remaining = [...surprises];
+
+    // Background surprise setup (randomly triggers every 6 to 12 presses)
+    const photoSurprises = surprises.filter(item => item.type === 'photo');
+    const bgSurprise = document.getElementById('bg-surprise');
+
+    function getRandomGap() {
+      return Math.floor(Math.random() * 7) + 6;
+    }
+
+    let nextBgTrigger = getRandomGap();
+    let pressesSinceBg = 0;
+    let bgTimer;
+
+    function triggerBgSurprise() {
+      const randomPhoto = photoSurprises[Math.floor(Math.random() * photoSurprises.length)];
+      bgSurprise.style.backgroundImage = `url("${encodeURI(randomPhoto.src)}")`;
+      bgSurprise.classList.add('show');
+
+      clearTimeout(bgTimer);
+      bgTimer = setTimeout(() => {
+        bgSurprise.classList.remove('show');
+      }, 3500);
+    }
+
+    // Load saved count (or start at 0)
+    let pressCount = Number(localStorage.getItem('smileCount')) || 0;
+    const counterEl = document.getElementById('click-counter');
+
+    function updateCounterText() {
+      counterEl.textContent = `Emergency smiles dispensed: ${pressCount}`;
+    }
+
+    // Show the saved count immediately when the page opens
+    updateCounterText();
+
+    function showSomething() {
+      const display = document.getElementById('display-area');
+
+      // Increment and save the counter
+      pressCount++;
+      localStorage.setItem('smileCount', pressCount);
+      updateCounterText();
+
+      // Trigger the fading background photo at random intervals
+      pressesSinceBg++;
+      if (pressesSinceBg >= nextBgTrigger) {
+        triggerBgSurprise();
+        pressesSinceBg = 0;
+        nextBgTrigger = getRandomGap();
+      }
+
+      // Once all 125 items have been shown, refill the pool
+      if (remaining.length === 0) {
+        remaining = [...surprises];
+      }
+
+      // Pick a random item and remove it from the current cycle
+      const randomIndex = Math.floor(Math.random() * remaining.length);
+      const item = remaining.splice(randomIndex, 1)[0];
+
+      if (item.type === 'joke') {
+        display.innerHTML = `<p class="joke-text">${item.content}</p>`;
+      } else if (item.type === 'photo') {
+        display.innerHTML = `
+          <img src="${item.src}" alt="A silly photo of me" class="stupid-photo">
+          <p class="photo-caption">${item.caption}</p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
